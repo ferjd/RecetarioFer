@@ -101,21 +101,21 @@ fun plainText(r: Recipe, portions: Int): String {
     if (r.rate > 0) sb.append(" · Valoración: ${rateStr(r.rate)}/5")
     sb.append("\n")
     if (r.tags.isNotEmpty()) sb.append("Etiquetas: ${r.tags.joinToString(", ") { Repo.tagName(it) }}\n")
-
-    fun sect(h: String, f: (Block) -> List<String>) {
-        val parts = bl.mapNotNull { b ->
-            val c = f(b)
-            if (c.isEmpty()) null else (if (multi) "_${b.title}_\n" else "") + c.joinToString("\n")
-        }
-        if (parts.isNotEmpty()) {
-            sb.append("\n*$h*\n")
-            sb.append(parts.joinToString("\n\n"))
-            sb.append("\n")
-        }
+ 
+    fun sect(h: String, c: List<String>) {
+        if (c.isEmpty()) return
+        sb.append("\n").append(if (multi) "_${h}_" else "*$h*").append("\n")
+        sb.append(c.joinToString("\n")).append("\n")
     }
-    sect("Ingredientes") { b -> b.items.map { "• " + (it.first + " " + it.second).trim() } }
-    sect("Preparación") { b -> b.prep.mapIndexed { i, x -> "${i + 1}. $x" } }
-    sect("Cocción") { b -> b.cook }
+ 
+    // Mismo orden que la vista principal: cada receta con sus ingredientes,
+    // preparación y cocción; la receta principal al final.
+    bl.forEach { b ->
+        if (multi) sb.append("\n*${b.title.uppercase()}*\n")
+        sect("Ingredientes", b.items.map { "• " + (it.first + " " + it.second).trim() })
+        sect("Preparación", b.prep.mapIndexed { i, x -> "${i + 1}. $x" })
+        sect("Cocción", b.cook)
+    }
     return sb.toString().trim()
 }
 
