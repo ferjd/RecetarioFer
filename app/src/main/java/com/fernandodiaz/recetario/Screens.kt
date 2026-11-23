@@ -199,7 +199,7 @@ fun ThemeSwatch(key: String, name: String) {
     val shape = RoundedCornerShape(10.dp)
     Column(
         Modifier.clip(shape).border(1.dp, if (sel) p.ac else Color.Transparent, shape)
-            .clickable { Repo.setTheme(key) }.padding(horizontal = 10.dp, vertical = 6.dp),
+            .clickable { Repo.changeTheme(key) }.padding(horizontal = 10.dp, vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Box(Modifier.size(30.dp).clip(CircleShape).background(c).border(1.dp, p.ln, CircleShape))
