@@ -155,7 +155,7 @@ object Repo {
         }
     }
 
-    fun setTheme(t: String) {
+    fun changeTheme(t: String) {
         theme = t
         ctx.getSharedPreferences("recetario", Context.MODE_PRIVATE).edit().putString("theme", t).apply()
     }
